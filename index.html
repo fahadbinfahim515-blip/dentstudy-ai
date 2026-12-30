@@ -1,104 +1,64 @@
 <!doctype html>
-<html lang="en">
+<html lang="bn">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#123247">
-<link rel="manifest" href="manifest.webmanifest">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#126b70"><link rel="manifest" href="manifest.webmanifest">
 <title>DentStudy AI</title>
 <style>
-:root{--navy:#123247;--teal:#176b70;--bg:#f3f7f8;--card:#fff;--ink:#172b36;--muted:#61747e;--line:#dce6e9}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:linear-gradient(135deg,#123247,#176b70);color:white;padding:22px 18px 26px;border-radius:0 0 24px 24px}
-header h1{margin:0;font-size:25px}header p{margin:5px 0 0;color:#d4e6e8}
-main{max-width:760px;margin:auto;padding:16px 14px 90px}.section{margin:20px 0}.section h2{font-size:18px;margin:0 0 12px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:0 2px 8px #12324708}
-.subject{display:flex;align-items:center;gap:11px;min-height:76px}.symbol{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#e7f2f1;font-size:22px}
-.subject strong{display:block;font-size:14px}.subject small{color:var(--muted)}
-button,.btn{border:0;border-radius:12px;background:var(--teal);color:#fff;padding:11px 14px;font-weight:650;font-size:14px;cursor:pointer}
-button.secondary{background:#e7f0f1;color:#17444d}button:disabled{opacity:.45;cursor:not-allowed}
-input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:11px;background:white;color:var(--ink);font:inherit}
-.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.muted{color:var(--muted);font-size:13px}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.hidden{display:none!important}.question{font-weight:700;line-height:1.45;margin:10px 0 14px}
-.option{border:1px solid var(--line);border-radius:12px;padding:11px;margin:9px 0;background:white}
-.option label{font-weight:600;display:block;margin-bottom:9px}.tf{display:flex;gap:8px}.tf button{flex:1;background:#e9f0f1;color:#25434b}.tf button.selected{background:var(--teal);color:white}
-.feedback{padding:10px;border-radius:10px;margin-top:8px;font-size:13px}.good{background:#e6f5eb;color:#175b31}.bad{background:#fff0e9;color:#8a3b1d}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:3}
-nav button{background:transparent;color:#4c626b;padding:8px 9px;font-size:12px}nav button.active{color:var(--teal);background:#eaf4f3}
-#fileList li{margin:7px 0;overflow-wrap:anywhere}.pill{display:inline-block;background:#e8f2f1;color:#1a5558;border-radius:20px;padding:4px 9px;font-size:12px}
-</style>
-</head>
+:root{--teal:#126b70;--pale:#e8f3f2;--ink:#183238;--muted:#66777b}
+*{box-sizing:border-box}body{margin:0;background:#f2f7f6;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{background:linear-gradient(135deg,#14545d,#087d80);color:white;padding:24px 18px 30px;border-radius:0 0 28px 28px}
+h1{margin:0;font-size:27px}header p{margin:7px 0 0;opacity:.9}
+main{max-width:850px;margin:auto;padding:16px 14px 90px}.panel{background:white;border:1px solid #dce7e5;border-radius:18px;padding:17px;margin:13px 0;box-shadow:0 2px 8px #163a3910}
+h2{font-size:21px;margin:4px 0 12px}.muted{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.subject,.action{background:white;border:1px solid #dce7e5;border-radius:15px;padding:15px;text-align:left;color:var(--ink);font-size:16px;font-weight:650}
+.subject small{display:block;color:var(--muted);font-weight:400;margin-top:4px}.subject:active,.action:active{background:var(--pale)}
+button{cursor:pointer;font:inherit}.primary{background:var(--teal);color:white;border:0;border-radius:12px;padding:12px 16px;font-weight:650}.secondary{background:var(--pale);color:#15585c;border:0;border-radius:12px;padding:12px 16px;font-weight:650}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #dce7e5;display:flex;justify-content:space-around;padding:8px 2px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;background:white;color:#50666a;padding:8px 9px;border-radius:12px;font-size:12px;font-weight:650}
+nav button.active{background:var(--pale);color:var(--teal)}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd9d7;border-radius:10px;font:inherit;background:white;margin:7px 0}
+.option{display:block;padding:12px;margin:8px 0;border:1px solid #d6e1df;border-radius:11px}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:var(--pale);border-radius:12px;padding:12px;text-align:center}.stat b{display:block;font-size:23px;color:var(--teal)}
+.hidden{display:none!important}.tag{display:inline-block;background:var(--pale);color:#15585c;border-radius:20px;padding:5px 10px;font-size:12px}
+</style></head>
 <body>
-<header><h1>🦷 DentStudy AI</h1><p>Your personal BDS study companion · 1st–5th Year</p></header>
-<main>
-<section id="home" class="page">
- <div class="section card"><span class="pill">STUDY DASHBOARD</span><h2 style="margin:10px 0 4px">আজ কী পড়বে?</h2><p class="muted">একটি Subject বেছে নাও, PDF যোগ করো অথবা True/False practice শুরু করো।</p>
- <div class="row"><button onclick="showPage('subjects')">Subjects</button><button class="secondary" onclick="showPage('pdf')">Upload PDF</button></div></div>
- <div class="section"><h2>তোমার Subjects</h2><div class="grid" id="homeSubjects"></div></div>
- <div class="section grid">
-  <div class="card"><div style="font-size:22px">📄</div><strong>PDF Library</strong><p class="muted">নিজের বই ও নোট রাখো</p><button class="secondary" onclick="showPage('pdf')">Open</button></div>
-  <div class="card"><div style="font-size:22px">☑️</div><strong>True / False MCQ</strong><p class="muted">প্রতি প্রশ্নে ৫টি statement</p><button class="secondary" onclick="showPage('quiz')">Practice</button></div>
- </div>
-</section>
-<section id="subjects" class="page hidden"><div class="section"><h2>All Subjects</h2><p class="muted">প্রতিটি subject-এর জন্য আলাদা PDF ও practice section।</p><div class="grid" id="allSubjects"></div></div></section>
-<section id="pdf" class="page hidden">
- <div class="section card"><h2>📚 PDF Study Center</h2><p class="muted">Subject নির্বাচন করে PDF ফাইল যোগ করো। ফাইলের নাম এই ডিভাইসে সংরক্ষিত থাকবে; PDF-এর AI analysis এখনো সংযুক্ত নয়।</p>
- <label>Subject</label><select id="pdfSubject"></select><label style="display:block;margin-top:12px">Choose PDF</label><input type="file" id="pdfInput" accept="application/pdf,.pdf" multiple><div class="actions"><button onclick="savePdfs()">Add PDF(s)</button></div></div>
- <div class="section card"><h2>Uploaded PDFs</h2><ul id="fileList" class="muted"></ul></div>
-</section>
-<section id="quiz" class="page hidden">
- <div class="section card"><h2>☑️ True / False MCQ</h2><p class="muted">BDS pattern · প্রতিটি প্রশ্নে ৫টি statement</p>
- <label>Subject</label><select id="quizSubject"></select><label style="display:block;margin-top:12px">Practice set</label><select id="quizSet"><option value="sample">Sample: Enamel</option></select>
- <button style="margin-top:14px;width:100%" onclick="startQuiz()">Start Practice</button></div>
- <div id="quizArea" class="section hidden"></div>
-</section>
-<section id="planner" class="page hidden">
- <div class="section card"><h2>📅 Study Planner</h2><p class="muted">আজকের পড়ার লক্ষ্য লিখে রাখো।</p><input id="taskInput" placeholder="যেমন: Enamel structure revise"><div class="actions"><button onclick="addTask()">Add task</button></div><ul id="tasks"></ul></div>
-</section>
-<section id="about" class="page hidden"><div class="section card"><h2>About DentStudy AI</h2><p>একটি BDS study companion prototype। এতে পাঁচটি নির্ধারিত subject, PDF library, True/False quiz ও study task list রয়েছে।</p><p class="muted">এটি এখনো native Android APK নয়। AI tutor, PDF text extraction/OCR, cloud sync ও পূর্ণ প্রশ্নব্যাংক পরবর্তী development stage-এ সংযুক্ত করতে হবে।</p></div></section>
-</main>
+<header><h1>🦷 DentStudy AI</h1><p>BDS Study Companion · 1st–5th Year</p></header>
+<main id="app"></main>
 <nav>
-<button class="active" data-page="home" onclick="showPage('home')">⌂<br>Home</button>
-<button data-page="subjects" onclick="showPage('subjects')">▤<br>Subjects</button>
-<button data-page="pdf" onclick="showPage('pdf')">▣<br>PDFs</button>
-<button data-page="quiz" onclick="showPage('quiz')">✓<br>MCQ</button>
-<button data-page="planner" onclick="showPage('planner')">☷<br>Planner</button>
+<button data-page="home" class="active">⌂<br>Home</button><button data-page="subjects">▤<br>Subjects</button><button data-page="pdf">▣<br>PDF</button><button data-page="viva">◉<br>Viva</button><button data-page="progress">▥<br>Progress</button>
 </nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
-const subjects=[
- ["Anatomy","🧠","General & systemic anatomy"],
- ["Physiology","❤️","Human physiology"],
- ["Biochemistry","🧪","Medical biochemistry"],
- ["Dental Anatomy","🦷","Tooth morphology & histology"],
- ["Science of Dental Materials","⚗️","Dental materials & properties"]
-];
-const sample={title:"Which of the following statements about enamel are true?",items:[
- ["Enamel is the hardest tissue of the human body.",true,"Enamel is the hardest substance in the human body."],
- ["Enamel contains blood vessels.",false,"Enamel is avascular."],
- ["Enamel is formed by ameloblasts.",true,"Ameloblasts are the enamel-forming cells."],
- ["Enamel can regenerate after eruption.",false,"Mature enamel cannot regenerate because ameloblasts are lost after eruption."],
- ["Enamel is the most highly mineralized tissue.",true,"Enamel has the highest mineral content among human tissues."]
-]};
-let current=0,answers={};
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));}
-function subjectCard(s){return `<div class="card subject"><div class="symbol">${s[1]}</div><div><strong>${s[0]}</strong><small>${s[2]}</small></div></div>`;}
-document.getElementById('homeSubjects').innerHTML=subjects.map(subjectCard).join('');
-document.getElementById('allSubjects').innerHTML=subjects.map(subjectCard).join('');
-for(const id of ['pdfSubject','quizSubject'])document.getElementById(id).innerHTML=subjects.map(s=>`<option>${s[0]}</option>`).join('');
-function savePdfs(){const input=document.getElementById('pdfInput'),sub=document.getElementById('pdfSubject').value;if(!input.files.length)return alert('প্রথমে PDF নির্বাচন করো।');let arr=JSON.parse(localStorage.getItem('dent_pdfs')||'[]');[...input.files].forEach(f=>arr.push({name:f.name,subject:sub,size:f.size}));localStorage.setItem('dent_pdfs',JSON.stringify(arr));input.value='';renderPdfs();}
-function renderPdfs(){let arr=JSON.parse(localStorage.getItem('dent_pdfs')||'[]');document.getElementById('fileList').innerHTML=arr.length?arr.map((f,i)=>`<li><b>${esc(f.name)}</b><br>${esc(f.subject)} · ${(f.size/1024/1024).toFixed(2)} MB <button class="secondary" onclick="removePdf(${i})">Remove</button></li>`).join(''):'No PDFs added yet.';}
-function removePdf(i){let a=JSON.parse(localStorage.getItem('dent_pdfs')||'[]');a.splice(i,1);localStorage.setItem('dent_pdfs',JSON.stringify(a));renderPdfs();}
-function startQuiz(){current=0;answers={};document.getElementById('quizArea').classList.remove('hidden');renderQuestion();}
-function renderQuestion(){let q=sample;let a=document.getElementById('quizArea');a.innerHTML=`<div class="card"><span class="pill">${esc(document.getElementById('quizSubject').value)} · Sample</span><p class="muted">Question 1 · 5 statements</p><div class="question">${q.title}</div>${q.items.map((it,i)=>`<div class="option"><label>${String.fromCharCode(65+i)}. ${it[0]}</label><div class="tf"><button class="${answers[i]==='True'?'selected':''}" onclick="pick(${i},'True')">True</button><button class="${answers[i]==='False'?'selected':''}" onclick="pick(${i},'False')">False</button></div>${answers.submitted?`<div class="feedback ${answers[i]===String(it[1])?'good':'bad'}">${answers[i]===String(it[1])?'Correct':'Incorrect'} · Correct answer: ${it[1]?'True':'False'}. ${it[2]}</div>`:''}</div>`).join('')}${answers.submitted?`<h3>Score: ${q.items.filter((it,i)=>answers[i]===String(it[1])).length}/5</h3><button onclick="startQuiz()">Try again</button>`:`<button style="width:100%;margin-top:8px" ${Object.keys(answers).length!==5?'disabled':''} onclick="submitQuiz()">Submit answers</button>`}</div>`;}
-function pick(i,v){if(answers.submitted)return;answers[i]=v;renderQuestion();}
-function submitQuiz(){answers.submitted=true;renderQuestion();}
-function addTask(){let v=document.getElementById('taskInput').value.trim();if(!v)return;let a=JSON.parse(localStorage.getItem('dent_tasks')||'[]');a.push({v,done:false});localStorage.setItem('dent_tasks',JSON.stringify(a));document.getElementById('taskInput').value='';renderTasks();}
-function toggleTask(i){let a=JSON.parse(localStorage.getItem('dent_tasks')||'[]');a[i].done=!a[i].done;localStorage.setItem('dent_tasks',JSON.stringify(a));renderTasks();}
-function renderTasks(){let a=JSON.parse(localStorage.getItem('dent_tasks')||'[]');document.getElementById('tasks').innerHTML=a.map((t,i)=>`<li><label><input style="width:auto" type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${i})"> <span style="${t.done?'text-decoration:line-through;color:#75858b':''}">${esc(t.v)}</span></label></li>`).join('');}
-renderPdfs();renderTasks();
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script>
-</body></html>
+const subjects=["Anatomy","Physiology","Biochemistry","Dental Anatomy","Science of Dental Materials"];
+const vivaBank={
+"Anatomy":[["What is a neuron?","A neuron is the structural and functional unit of the nervous system.","নিউরন হলো স্নায়ুতন্ত্রের গঠনগত ও কার্যগত একক।"],["What is a synapse?","A synapse is the functional junction between two neurons or a neuron and an effector cell.","সিন্যাপস হলো দুটি নিউরন বা নিউরন ও কার্যকরী কোষের সংযোগস্থল।"]],
+"Physiology":[["What is homeostasis?","Homeostasis is the maintenance of a relatively constant internal environment.","দেহের অভ্যন্তরীণ পরিবেশ তুলনামূলক স্থির রাখাকে হোমিওস্ট্যাসিস বলে।"],["What is cardiac output?","Cardiac output is the volume of blood pumped by each ventricle per minute.","প্রতি মিনিটে প্রতিটি নিলয় থেকে পাম্প হওয়া রক্তের পরিমাণ।"]],
+"Biochemistry":[["What is an enzyme?","An enzyme is a biological catalyst that increases the rate of a biochemical reaction.","এনজাইম হলো জৈব অনুঘটক, যা বিক্রিয়ার গতি বাড়ায়।"],["What is glycolysis?","Glycolysis is the pathway that converts glucose into pyruvate.","গ্লুকোজ ভেঙে পাইরুভেট তৈরির প্রক্রিয়াকে গ্লাইকোলাইসিস বলে।"]],
+"Dental Anatomy":[["What is cingulum?","Cingulum is a convexity found on the cervical third of the lingual surface of anterior teeth.","সামনের দাঁতের lingual surface-এর cervical third-এ থাকা উত্তল অংশ।"],["What is a cusp?","A cusp is a pointed or rounded elevation on the crown of a tooth.","দাঁতের crown-এর উঁচু pointed বা rounded অংশ।"]],
+"Science of Dental Materials":[["What is creep?","Creep is time-dependent deformation under a constant load.","স্থির লোডে সময়ের সঙ্গে ধীরে ধীরে বিকৃত হওয়াকে creep বলে।"],["What is biocompatibility?","Biocompatibility is the ability of a material to perform with an appropriate host response.","কোনো উপাদান দেহে উপযুক্ত প্রতিক্রিয়াসহ কাজ করতে পারার ক্ষমতা।"]]
+};
+let page="home",selected=subjects[0],pdfText="",pdfName="",quiz=[],answers={},qIndex=0;
+const $=s=>document.querySelector(s), app=$("#app");
+let stats=JSON.parse(localStorage.getItem("ds_stats")||'{"answered":0,"correct":0,"minutes":0,"days":{}}');
+function save(){localStorage.setItem("ds_stats",JSON.stringify(stats))}
+function countStudy(){let d=new Date().toISOString().slice(0,10);stats.days[d]=(stats.days[d]||0)+1;stats.minutes++;save()}
+function go(p){page=p;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));render()}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.page));
+function render(){
+if(page==="home") app.innerHTML=`<section class="panel"><span class="tag">STUDY DASHBOARD</span><h2>আজ কী পড়বে?</h2><p class="muted">Subject বেছে নাও, PDF থেকে অনুশীলন তৈরি করো অথবা Viva practice করো।</p><button class="primary" onclick="go('subjects')">Subjects</button> <button class="secondary" onclick="go('pdf')">Upload PDF</button></section><h2>তোমার Subjects</h2><div class="grid">${subjects.map(s=>`<button class="subject" onclick="pick('${s.replace(/'/g,"\\'")}')">📚 ${s}<small>Open subject</small></button>`).join("")}</div><section class="panel"><h2>আজকের অগ্রগতি</h2><div class="statrow"><div class="stat"><b>${stats.answered}</b><small>Answered</small></div><div class="stat"><b>${stats.correct}</b><small>Correct</small></div><div class="stat"><b>${stats.minutes}</b><small>Study min*</small></div></div><p class="muted">*এই prototype-এ প্রতিটি practice action-এ ১ মিনিট গণনা হয়; প্রকৃত screen-time নয়।</p></section>`;
+if(page==="subjects") app.innerHTML=`<h2>Subjects · BDS 1st–5th Year</h2><div class="grid">${subjects.map(s=>`<button class="subject" onclick="pick('${s.replace(/'/g,"\\'")}')">📘 ${s}<small>Chapter practice & viva</small></button>`).join("")}</div>`;
+if(page==="pdf") app.innerHTML=`<section class="panel"><h2>PDF থেকে Practice তৈরি</h2><p class="muted">PDF নির্বাচন করলে লেখা বের করে ছোট বাক্যভিত্তিক True/False practice তৈরি হবে। এটি এখনো AI-নির্ভর নয়; স্ক্যান করা PDF-এ কাজ নাও করতে পারে।</p><label>Subject</label><select id="pdfsub">${subjects.map(s=>`<option>${s}</option>`).join("")}</select><input id="pdffile" type="file" accept="application/pdf"><button class="primary" onclick="readPDF()">PDF পড়ে প্রশ্ন তৈরি</button><div id="pdfmsg" class="muted"></div></section><section class="panel"><h2>PDF থেকে তৈরি Practice</h2><div id="pdfout">${quiz.length?`<button class="secondary" onclick="go('quiz')">Open ${quiz.length} questions</button>`:"এখনো কোনো PDF থেকে প্রশ্ন তৈরি হয়নি।"}</div></section>`;
+if(page==="viva") app.innerHTML=`<section class="panel"><h2>Viva Practice</h2><label>Subject নির্বাচন</label><select id="vivasub">${subjects.map(s=>`<option ${s===selected?"selected":""}>${s}</option>`).join("")}</select><button class="primary" onclick="startViva()">Start Viva</button><div id="vivaout"></div></section>`;
+if(page==="progress") app.innerHTML=`<h2>Daily Progress & Study Statistics</h2><section class="panel"><div class="statrow"><div class="stat"><b>${stats.answered}</b><small>Questions</small></div><div class="stat"><b>${stats.correct}</b><small>Correct</small></div><div class="stat"><b>${stats.minutes}</b><small>Practice min*</small></div></div><h3>গত ৭ দিনের activity</h3>${last7()}</section><p class="muted">Progress এই ফোনের browser-এ সংরক্ষিত থাকে। Browser data মুছলে হারাতে পারে।</p>`;
+if(page==="quiz") renderQuiz();
+}
+function pick(s){selected=s;go("viva")}
+function startViva(){selected=$("#vivasub").value;let qs=vivaBank[selected]||[];let i=0;function show(){let q=qs[i%qs.length];$("#vivaout").innerHTML=`<hr><span class="tag">Question ${i+1}</span><h3>${q[0]}</h3><button class="secondary" id="reveal">Show answer</button><p id="ans" class="hidden"><b>English:</b> ${q[1]}<br><br><b>বাংলা:</b> ${q[2]}</p><button class="primary" id="next">Next question</button>`;$("#reveal").onclick=()=>$("#ans").classList.toggle("hidden");$("#next").onclick=()=>{i++;countStudy();show()}}show()}
+async function readPDF(){let f=$("#pdffile").files[0],msg=$("#pdfmsg");if(!f){msg.textContent="প্রথমে একটি PDF নির্বাচন করো।";return}if(!window.pdfjsLib){msg.textContent="PDF reader load হয়নি। Internet চালু রেখে আবার চেষ্টা করো।";return}pdfName=f.name;msg.textContent="PDF পড়া হচ্ছে...";try{pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";let buf=await f.arrayBuffer(),doc=await pdfjsLib.getDocument({data:buf}).promise,parts=[];for(let n=1;n<=Math.min(doc.numPages,40);n++){let pg=await doc.getPage(n),c=await pg.getTextContent();parts.push(c.items.map(x=>x.str).join(" "))}pdfText=parts.join(" ");let sentences=pdfText.split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(x=>x.length>35&&x.length<260).slice(0,20);quiz=sentences.map((s,i)=>({q:s,truth:true,why:"এই বাক্যটি তোমার PDF থেকে হুবহু নেওয়া হয়েছে। এটি AI দ্বারা যাচাই করা নয়; মূল নোটের সঙ্গে মিলিয়ে পড়বে।"}));selected=$("#pdfsub").value;msg.textContent=`${doc.numPages} পৃষ্ঠার PDF থেকে ${quiz.length}টি practice statement তৈরি হয়েছে।`;$("#pdfout").innerHTML=`<button class="primary" onclick="go('quiz')">Start ${quiz.length} True/False statements</button>`}catch(e){msg.textContent="PDF পড়া যায়নি। এটি scan/image PDF হলে OCR দরকার হতে পারে।"}}
+function renderQuiz(){app.innerHTML=`<section class="panel"><h2>PDF True / False Practice</h2><p class="muted">${pdfName||"No PDF selected"} · ${qIndex+1}/${quiz.length}</p><div id="qbody"></div></section>`;if(!quiz.length){$("#qbody").textContent="আগে PDF থেকে প্রশ্ন তৈরি করো।";return}let q=quiz[qIndex];$("#qbody").innerHTML=`<h3>${q.q}</h3><button class="option" onclick="answer(true)">True</button><button class="option" onclick="answer(false)">False</button><p id="feedback"></p>`}
+function answer(v){let q=quiz[qIndex],ok=v===q.truth;stats.answered++;if(ok)stats.correct++;countStudy();save();$("#feedback").innerHTML=(ok?"✅ Correct":"❌ Incorrect")+`<br><b>ব্যাখ্যা:</b> ${q.why}<br><button class="primary" onclick="nextQ()">Next</button>`}
+function nextQ(){qIndex++;if(qIndex>=quiz.length){qIndex=0;go("progress")}else renderQuiz()}
+function last7(){let out="";for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let k=d.toISOString().slice(0,10);out+=`<p>${k}: ${stats.days[k]||0} practice action(s)</p>`}return out}
+render();
+</script></body></html>
