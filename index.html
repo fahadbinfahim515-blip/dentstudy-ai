@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123247">
+<link rel="manifest" href="manifest.webmanifest">
+<title>DentStudy AI</title>
+<style>
+:root{--navy:#123247;--teal:#176b70;--bg:#f3f7f8;--card:#fff;--ink:#172b36;--muted:#61747e;--line:#dce6e9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,#123247,#176b70);color:white;padding:22px 18px 26px;border-radius:0 0 24px 24px}
+header h1{margin:0;font-size:25px}header p{margin:5px 0 0;color:#d4e6e8}
+main{max-width:760px;margin:auto;padding:16px 14px 90px}.section{margin:20px 0}.section h2{font-size:18px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:0 2px 8px #12324708}
+.subject{display:flex;align-items:center;gap:11px;min-height:76px}.symbol{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#e7f2f1;font-size:22px}
+.subject strong{display:block;font-size:14px}.subject small{color:var(--muted)}
+button,.btn{border:0;border-radius:12px;background:var(--teal);color:#fff;padding:11px 14px;font-weight:650;font-size:14px;cursor:pointer}
+button.secondary{background:#e7f0f1;color:#17444d}button:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:11px;background:white;color:var(--ink);font:inherit}
+.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.muted{color:var(--muted);font-size:13px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.hidden{display:none!important}.question{font-weight:700;line-height:1.45;margin:10px 0 14px}
+.option{border:1px solid var(--line);border-radius:12px;padding:11px;margin:9px 0;background:white}
+.option label{font-weight:600;display:block;margin-bottom:9px}.tf{display:flex;gap:8px}.tf button{flex:1;background:#e9f0f1;color:#25434b}.tf button.selected{background:var(--teal);color:white}
+.feedback{padding:10px;border-radius:10px;margin-top:8px;font-size:13px}.good{background:#e6f5eb;color:#175b31}.bad{background:#fff0e9;color:#8a3b1d}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:3}
+nav button{background:transparent;color:#4c626b;padding:8px 9px;font-size:12px}nav button.active{color:var(--teal);background:#eaf4f3}
+#fileList li{margin:7px 0;overflow-wrap:anywhere}.pill{display:inline-block;background:#e8f2f1;color:#1a5558;border-radius:20px;padding:4px 9px;font-size:12px}
+</style>
+</head>
+<body>
+<header><h1>🦷 DentStudy AI</h1><p>Your personal BDS study companion · 1st–5th Year</p></header>
+<main>
+<section id="home" class="page">
+ <div class="section card"><span class="pill">STUDY DASHBOARD</span><h2 style="margin:10px 0 4px">আজ কী পড়বে?</h2><p class="muted">একটি Subject বেছে নাও, PDF যোগ করো অথবা True/False practice শুরু করো।</p>
+ <div class="row"><button onclick="showPage('subjects')">Subjects</button><button class="secondary" onclick="showPage('pdf')">Upload PDF</button></div></div>
+ <div class="section"><h2>তোমার Subjects</h2><div class="grid" id="homeSubjects"></div></div>
+ <div class="section grid">
+  <div class="card"><div style="font-size:22px">📄</div><strong>PDF Library</strong><p class="muted">নিজের বই ও নোট রাখো</p><button class="secondary" onclick="showPage('pdf')">Open</button></div>
+  <div class="card"><div style="font-size:22px">☑️</div><strong>True / False MCQ</strong><p class="muted">প্রতি প্রশ্নে ৫টি statement</p><button class="secondary" onclick="showPage('quiz')">Practice</button></div>
+ </div>
+</section>
+<section id="subjects" class="page hidden"><div class="section"><h2>All Subjects</h2><p class="muted">প্রতিটি subject-এর জন্য আলাদা PDF ও practice section।</p><div class="grid" id="allSubjects"></div></div></section>
+<section id="pdf" class="page hidden">
+ <div class="section card"><h2>📚 PDF Study Center</h2><p class="muted">Subject নির্বাচন করে PDF ফাইল যোগ করো। ফাইলের নাম এই ডিভাইসে সংরক্ষিত থাকবে; PDF-এর AI analysis এখনো সংযুক্ত নয়।</p>
+ <label>Subject</label><select id="pdfSubject"></select><label style="display:block;margin-top:12px">Choose PDF</label><input type="file" id="pdfInput" accept="application/pdf,.pdf" multiple><div class="actions"><button onclick="savePdfs()">Add PDF(s)</button></div></div>
+ <div class="section card"><h2>Uploaded PDFs</h2><ul id="fileList" class="muted"></ul></div>
+</section>
+<section id="quiz" class="page hidden">
+ <div class="section card"><h2>☑️ True / False MCQ</h2><p class="muted">BDS pattern · প্রতিটি প্রশ্নে ৫টি statement</p>
+ <label>Subject</label><select id="quizSubject"></select><label style="display:block;margin-top:12px">Practice set</label><select id="quizSet"><option value="sample">Sample: Enamel</option></select>
+ <button style="margin-top:14px;width:100%" onclick="startQuiz()">Start Practice</button></div>
+ <div id="quizArea" class="section hidden"></div>
+</section>
+<section id="planner" class="page hidden">
+ <div class="section card"><h2>📅 Study Planner</h2><p class="muted">আজকের পড়ার লক্ষ্য লিখে রাখো।</p><input id="taskInput" placeholder="যেমন: Enamel structure revise"><div class="actions"><button onclick="addTask()">Add task</button></div><ul id="tasks"></ul></div>
+</section>
+<section id="about" class="page hidden"><div class="section card"><h2>About DentStudy AI</h2><p>একটি BDS study companion prototype। এতে পাঁচটি নির্ধারিত subject, PDF library, True/False quiz ও study task list রয়েছে।</p><p class="muted">এটি এখনো native Android APK নয়। AI tutor, PDF text extraction/OCR, cloud sync ও পূর্ণ প্রশ্নব্যাংক পরবর্তী development stage-এ সংযুক্ত করতে হবে।</p></div></section>
+</main>
+<nav>
+<button class="active" data-page="home" onclick="showPage('home')">⌂<br>Home</button>
+<button data-page="subjects" onclick="showPage('subjects')">▤<br>Subjects</button>
+<button data-page="pdf" onclick="showPage('pdf')">▣<br>PDFs</button>
+<button data-page="quiz" onclick="showPage('quiz')">✓<br>MCQ</button>
+<button data-page="planner" onclick="showPage('planner')">☷<br>Planner</button>
+</nav>
+<script>
+const subjects=[
+ ["Anatomy","🧠","General & systemic anatomy"],
+ ["Physiology","❤️","Human physiology"],
+ ["Biochemistry","🧪","Medical biochemistry"],
+ ["Dental Anatomy","🦷","Tooth morphology & histology"],
+ ["Science of Dental Materials","⚗️","Dental materials & properties"]
+];
+const sample={title:"Which of the following statements about enamel are true?",items:[
+ ["Enamel is the hardest tissue of the human body.",true,"Enamel is the hardest substance in the human body."],
+ ["Enamel contains blood vessels.",false,"Enamel is avascular."],
+ ["Enamel is formed by ameloblasts.",true,"Ameloblasts are the enamel-forming cells."],
+ ["Enamel can regenerate after eruption.",false,"Mature enamel cannot regenerate because ameloblasts are lost after eruption."],
+ ["Enamel is the most highly mineralized tissue.",true,"Enamel has the highest mineral content among human tissues."]
+]};
+let current=0,answers={};
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));}
+function subjectCard(s){return `<div class="card subject"><div class="symbol">${s[1]}</div><div><strong>${s[0]}</strong><small>${s[2]}</small></div></div>`;}
+document.getElementById('homeSubjects').innerHTML=subjects.map(subjectCard).join('');
+document.getElementById('allSubjects').innerHTML=subjects.map(subjectCard).join('');
+for(const id of ['pdfSubject','quizSubject'])document.getElementById(id).innerHTML=subjects.map(s=>`<option>${s[0]}</option>`).join('');
+function savePdfs(){const input=document.getElementById('pdfInput'),sub=document.getElementById('pdfSubject').value;if(!input.files.length)return alert('প্রথমে PDF নির্বাচন করো।');let arr=JSON.parse(localStorage.getItem('dent_pdfs')||'[]');[...input.files].forEach(f=>arr.push({name:f.name,subject:sub,size:f.size}));localStorage.setItem('dent_pdfs',JSON.stringify(arr));input.value='';renderPdfs();}
+function renderPdfs(){let arr=JSON.parse(localStorage.getItem('dent_pdfs')||'[]');document.getElementById('fileList').innerHTML=arr.length?arr.map((f,i)=>`<li><b>${esc(f.name)}</b><br>${esc(f.subject)} · ${(f.size/1024/1024).toFixed(2)} MB <button class="secondary" onclick="removePdf(${i})">Remove</button></li>`).join(''):'No PDFs added yet.';}
+function removePdf(i){let a=JSON.parse(localStorage.getItem('dent_pdfs')||'[]');a.splice(i,1);localStorage.setItem('dent_pdfs',JSON.stringify(a));renderPdfs();}
+function startQuiz(){current=0;answers={};document.getElementById('quizArea').classList.remove('hidden');renderQuestion();}
+function renderQuestion(){let q=sample;let a=document.getElementById('quizArea');a.innerHTML=`<div class="card"><span class="pill">${esc(document.getElementById('quizSubject').value)} · Sample</span><p class="muted">Question 1 · 5 statements</p><div class="question">${q.title}</div>${q.items.map((it,i)=>`<div class="option"><label>${String.fromCharCode(65+i)}. ${it[0]}</label><div class="tf"><button class="${answers[i]==='True'?'selected':''}" onclick="pick(${i},'True')">True</button><button class="${answers[i]==='False'?'selected':''}" onclick="pick(${i},'False')">False</button></div>${answers.submitted?`<div class="feedback ${answers[i]===String(it[1])?'good':'bad'}">${answers[i]===String(it[1])?'Correct':'Incorrect'} · Correct answer: ${it[1]?'True':'False'}. ${it[2]}</div>`:''}</div>`).join('')}${answers.submitted?`<h3>Score: ${q.items.filter((it,i)=>answers[i]===String(it[1])).length}/5</h3><button onclick="startQuiz()">Try again</button>`:`<button style="width:100%;margin-top:8px" ${Object.keys(answers).length!==5?'disabled':''} onclick="submitQuiz()">Submit answers</button>`}</div>`;}
+function pick(i,v){if(answers.submitted)return;answers[i]=v;renderQuestion();}
+function submitQuiz(){answers.submitted=true;renderQuestion();}
+function addTask(){let v=document.getElementById('taskInput').value.trim();if(!v)return;let a=JSON.parse(localStorage.getItem('dent_tasks')||'[]');a.push({v,done:false});localStorage.setItem('dent_tasks',JSON.stringify(a));document.getElementById('taskInput').value='';renderTasks();}
+function toggleTask(i){let a=JSON.parse(localStorage.getItem('dent_tasks')||'[]');a[i].done=!a[i].done;localStorage.setItem('dent_tasks',JSON.stringify(a));renderTasks();}
+function renderTasks(){let a=JSON.parse(localStorage.getItem('dent_tasks')||'[]');document.getElementById('tasks').innerHTML=a.map((t,i)=>`<li><label><input style="width:auto" type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${i})"> <span style="${t.done?'text-decoration:line-through;color:#75858b':''}">${esc(t.v)}</span></label></li>`).join('');}
+renderPdfs();renderTasks();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

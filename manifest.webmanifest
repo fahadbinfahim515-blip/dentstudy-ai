@@ -1,0 +1,9 @@
+{
+  "name": "DentStudy AI",
+  "short_name": "DentStudy",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f7f8",
+  "theme_color": "#123247",
+  "description": "BDS study companion"
+}
